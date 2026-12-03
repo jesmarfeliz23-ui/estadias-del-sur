@@ -1,0 +1,104 @@
+.suggestion {
+    padding-block: 0 clamp(3rem, 7vw, 6rem);
+}
+
+.suggestion-card {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border-radius: 1.75rem;
+    background: var(--plum);
+    color: var(--white);
+}
+
+.suggestion-card h2 {
+    margin: 0;
+    font: 600 clamp(1.8rem, 4vw, 2.8rem)/1.1 "Fraunces", Georgia, serif;
+}
+
+.suggestion-card p {
+    max-width: 52ch;
+    margin: 0.75rem 0 0;
+    line-height: 1.6;
+}
+
+.suggestion-link {
+    justify-self: start;
+    padding: 0.75rem 1rem;
+    border-radius: 2rem;
+    background: var(--white);
+    color: var(--plum);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.suggestion-link:hover {
+    background: #e9b857;
+    color: var(--ink);
+}
+
+.site-footer {
+    padding-block: 3rem 1.25rem;
+    background: var(--ink);
+    color: var(--white);
+}
+
+.footer-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.footer-brand {
+    font: 400 2rem/1.1 var(--font-display);
+    text-decoration: none;
+}
+
+.footer-brand em {
+    color: #d6b9ea;
+}
+
+.site-footer h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1rem;
+}
+
+.site-footer p,
+.site-footer li {
+    color: #e2d7e7;
+    line-height: 1.6;
+}
+
+.site-footer a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.site-footer ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .suggestion-card {
+        grid-template-columns: 1fr auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+    }
+}
