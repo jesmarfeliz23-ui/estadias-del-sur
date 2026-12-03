@@ -1,0 +1,55 @@
+.about-hero {
+    padding-block: 1.5rem 2rem;
+}
+
+.about-hero-card {
+    display: grid;
+    align-items: end;
+    min-height: 19rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border-radius: 1.75rem;
+    background:
+        linear-gradient(90deg, rgba(28, 17, 36, 0.9), rgba(28, 17, 36, 0.4)),
+        url("img/centro-barahona.jpg") center 40% / cover;
+    color: var(--white);
+}
+
+.about-hero-copy {
+    max-width: 46rem;
+}
+
+.about-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+.about-breadcrumb a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.about-hero-copy .kicker {
+    color: #efe6f8;
+}
+
+.about-hero-copy h1 {
+    margin: 0.6rem 0 0;
+    font: 600 clamp(2.25rem, 5vw, 4.25rem)/1.06 "Fraunces", Georgia, serif;
+}
+
+.about-hero-copy > p:last-child {
+    max-width: 50ch;
+    margin: 0.9rem 0 0;
+    color: #f3edf6;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.55;
+}
+
+@media (min-width: 900px) {
+    .about-hero-card {
+        min-height: 22rem;
+    }
+}
