@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="about.css">
     <link rel="stylesheet" href="reglas.css">
+    <link rel="stylesheet" href="tabla-visita.css">
 </head>
 <body>
     <header class="site-header">
@@ -109,6 +110,62 @@
                         <p>Si un horario está pendiente de confirmación, te indicamos que lo consultes con el local.</p>
                     </li>
                 </ol>
+            </div>
+        </section>
+        <section class="visit-plan" aria-labelledby="planifica-titulo">
+            <div class="wrap">
+                <header class="visit-plan-header">
+                    <p class="kicker">Antes de salir</p>
+                    <h2 id="planifica-titulo">Planifica tu visita</h2>
+                    <p>Consejos generales según el tipo de lugar. Confirma los horarios y las condiciones antes de salir.</p>
+                </header>
+
+                <div class="visit-table-wrap" role="region"
+                     aria-labelledby="visita-caption" tabindex="0">
+                    <table class="visit-table">
+                        <caption id="visita-caption">Qué tener en cuenta en cada tipo de lugar</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo de lugar</th>
+                                <th scope="col">Mejor momento</th>
+                                <th scope="col">Qué llevar</th>
+                                <th scope="col">Consejo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Ríos y balnearios</th>
+                                <td>En la mañana</td>
+                                <td>Sandalias de agua, toalla y protector solar</td>
+                                <td>Consulta las condiciones del río antes de entrar.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Playas de piedra</th>
+                                <td>En días de mar en calma</td>
+                                <td>Calzado cómodo y agua</td>
+                                <td>Respeta las señales y las indicaciones del lugar.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Alojamientos</th>
+                                <td>Reserva con antelación en temporada alta</td>
+                                <td>Confirmación de la reserva</td>
+                                <td>Pregunta por el acceso antes de salir.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Restaurantes</th>
+                                <td>Almuerzo o cena temprana</td>
+                                <td>Efectivo y tarjeta</td>
+                                <td>Confirma el horario y el menú con el local.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Excursiones de día</th>
+                                <td>Temprano en la mañana</td>
+                                <td>Agua, gorra y algo de comer</td>
+                                <td>Descarga el mapa antes de salir.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
