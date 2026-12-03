@@ -1,3 +1,5 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap");
+
 :root {
     --paper: #fffaf6;
     --ink: #2f2238;
@@ -26,7 +28,7 @@ body {
     margin-inline: auto;
 }
 
-/* Encabezado y navegación */
+/* Encabezado y navegaciÃ³n */
 
 .site-header {
     position: sticky;
@@ -81,8 +83,8 @@ body {
 }
 
 .brand-text small {
-    display: block;
     position: relative;
+    display: block;
     margin-top: 0.4rem;
     padding-top: 0.4rem;
     font: 700 0.6rem/1.4 system-ui, sans-serif;
@@ -259,7 +261,39 @@ body {
     transform: rotate(-10deg);
 }
 
-/* Tarjetas de categorías */
+/* La guÃ­a en nÃºmeros */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stat {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--white);
+}
+
+.stat strong {
+    display: block;
+    color: var(--plum);
+    font: 600 2rem/1 "Fraunces", Georgia, serif;
+}
+
+.stat span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Tarjetas de categorÃ­as */
 
 .categories {
     padding-block: clamp(3rem, 6vw, 6rem);
@@ -342,7 +376,7 @@ body {
     box-shadow: 0 0.6rem 1.6rem rgba(56, 32, 72, 0.12);
 }
 
-/* Adaptación a móvil, tablet y escritorio */
+/* AdaptaciÃ³n a mÃ³vil, tablet y escritorio */
 
 @media (max-width: 420px) {
     .brand-photo {
@@ -377,6 +411,7 @@ body {
         min-height: 24rem;
     }
 
+    .stats,
     .shortcuts {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
