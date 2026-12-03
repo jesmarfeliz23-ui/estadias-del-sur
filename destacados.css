@@ -1,0 +1,197 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap");
+
+.featured {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background: #f9ede6;
+}
+
+.featured-header {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+}
+
+.featured-header h2 {
+    margin: 0.65rem 0 0;
+    font: 600 clamp(2rem, 4.5vw, 3.5rem)/1.05 "Fraunces", Georgia, serif;
+}
+
+.featured-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.featured-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.75rem;
+    background: var(--white);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.8rem 1.8rem rgba(56, 32, 72, 0.15);
+}
+
+.featured-photo {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    background: var(--plum-tint);
+}
+
+.featured-photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.featured-photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 12, 26, 0.28),
+        transparent 32%,
+        transparent 55%,
+        rgba(20, 12, 26, 0.62)
+    );
+    pointer-events: none;
+    content: "";
+}
+
+.featured-tag,
+.featured-photo figcaption {
+    position: absolute;
+    z-index: 1;
+}
+
+.featured-tag {
+    top: 0.9rem;
+    left: 0.9rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: #356247;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.featured-tag::before {
+    margin-right: 0.35rem;
+    content: "⊙";
+}
+
+.featured-tag--balneario {
+    color: #246570;
+}
+
+.featured-tag--balneario::before {
+    content: "≋";
+}
+
+.featured-photo figcaption {
+    right: 1rem;
+    bottom: 0.9rem;
+    left: 1rem;
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.featured-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 1.35rem 1.35rem;
+}
+
+.featured-body h3 {
+    margin: 0;
+    font: 600 1.45rem/1.15 "Fraunces", Georgia, serif;
+}
+
+.featured-body p {
+    flex: 1;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.featured-body > a {
+    display: block;
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+.featured-body > a,
+.featured-all > a {
+    padding: 0.6rem 1.1rem;
+    border: 1.5px solid var(--plum);
+    border-radius: 2rem;
+    color: var(--plum);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.featured-all > a {
+    display: inline-block;
+}
+
+.featured-body > a:hover,
+.featured-all > a:hover {
+    background: var(--plum);
+    color: var(--white);
+}
+
+.featured-all {
+    margin: 2rem 0 0;
+}
+
+.featured-credit {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+}
+
+.featured-credit a {
+    color: var(--plum);
+}
+
+@media (min-width: 600px) {
+    .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    .featured-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .featured-card,
+    .featured-body > a,
+    .featured-all > a {
+        transition: none;
+    }
+
+    .featured-card:hover {
+        transform: none;
+    }
+}
