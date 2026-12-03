@@ -1,0 +1,55 @@
+.guide-rules {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background: #f9ede6;
+}
+
+.guide-rules-header {
+    margin-bottom: 2.5rem;
+}
+
+.guide-rules-header h2 {
+    margin: 0.75rem 0 0;
+    font: 600 clamp(2rem, 4.5vw, 3.5rem)/1.1 "Fraunces", Georgia, serif;
+}
+
+.guide-rules-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: guide-rule;
+}
+
+.guide-rule {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--white);
+    counter-increment: guide-rule;
+}
+
+.guide-rule::before {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--plum);
+    font: 600 2rem/1 "Fraunces", Georgia, serif;
+    content: counter(guide-rule, decimal-leading-zero);
+}
+
+.guide-rule h3 {
+    margin: 0;
+    font: 600 1.45rem/1.2 "Fraunces", Georgia, serif;
+}
+
+.guide-rule p {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+    .guide-rules-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
