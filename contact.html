@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Estadías del Sur</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cierre.css">
+<link rel="stylesheet" href="contacto.css">
+<script src="contacto.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="index.html"><span class="brand-photo"><img src="img/logo-mirador.jpg" alt="" width="48" height="48"></span><span class="brand-text">
+                                Estadías <em>del Sur</em><small>Alojamientos · Restaurantes · Balnearios</small></span></a><nav class="main-nav" aria-label="Navegación principal"><ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Sobre la guía</a></li>
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="contact.html" aria-current="page">Contacto</a></li>
+          </ul></nav></div></header>
+<main id="contenido" class="contacto">
+    <div class="wrap">
+        <section class="contacto-portada" aria-labelledby="contacto-titulo">
+            <img src="img/centro-barahona.jpg" alt="" width="1200" height="500">
+            <div class="contacto-portada-texto">
+                <nav aria-label="Ruta de navegación">
+                    <a href="index.html">Inicio</a> / <span aria-current="page">Contacto</span>
+                </nav>
+                <p class="contacto-portada-seccion">Contacto</p>
+                <h1 id="contacto-titulo">Escríbenos una<br> postal</h1>
+                <p class="contacto-portada-bajada">Preguntas, correcciones o un lugar nuevo para la guía.</p>
+            </div>
+        </section>
+    </div>
+    <div class="wrap contacto-layout">
+        <section class="contacto-panel" aria-labelledby="formulario-titulo">
+            <h2 id="formulario-titulo">Envíanos tu mensaje</h2>
+            <p id="formulario-ayuda">Los campos con <span class="requerido">*</span> son obligatorios. Formulario de demostración.</p>
+
+            <form id="formulario-contacto" aria-describedby="formulario-ayuda">
+                <div class="contacto-campos">
+                    <div class="contacto-campo">
+                        <label for="nombre-contacto">Nombre completo <span class="requerido" aria-hidden="true">*</span></label>
+                        <input id="nombre-contacto" name="nombre" autocomplete="name" required maxlength="100">
+                    </div>
+                    <div class="contacto-campo">
+                        <label for="correo-contacto">Correo electrónico <span class="requerido" aria-hidden="true">*</span></label>
+                        <input id="correo-contacto" name="correo" type="email" autocomplete="email" required maxlength="254">
+                    </div>
+                    <div class="contacto-campo">
+                        <label for="telefono-contacto">Teléfono</label>
+                        <input id="telefono-contacto" name="telefono" type="tel" autocomplete="tel"
+                               placeholder="809-000-0000" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                               aria-describedby="telefono-ayuda">
+                        <small id="telefono-ayuda">Opcional · formato 809-000-0000</small>
+                    </div>
+                    <div class="contacto-campo">
+                        <label for="motivo-contacto">Motivo <span class="requerido" aria-hidden="true">*</span></label>
+                        <select id="motivo-contacto" name="motivo" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="sugerencia">Sugerir un lugar</option>
+                            <option value="correccion">Corregir información</option>
+                            <option value="consulta">Otra consulta</option>
+                        </select>
+                    </div>
+                </div>
+
+                <fieldset class="contacto-campo contacto-viaje">
+                    <legend>¿Cómo viajas? <span class="requerido" aria-hidden="true">*</span></legend>
+                    <div class="contacto-opciones">
+                        <label><input type="radio" name="viaje" value="pareja" required> En pareja</label>
+                        <label><input type="radio" name="viaje" value="familia" required> En familia</label>
+                        <label><input type="radio" name="viaje" value="amigos" required> Con amigos</label>
+                        <label><input type="radio" name="viaje" value="solo" required> Solo/a</label>
+                    </div>
+                </fieldset>
+
+                <div class="contacto-campos">
+                    <div class="contacto-campo">
+                        <label for="fecha-contacto">Fecha aproximada de visita</label>
+                        <input id="fecha-contacto" name="fecha" type="date">
+                    </div>
+                    <div class="contacto-campo">
+                        <label for="personas-contacto">Cantidad de personas</label>
+                        <input id="personas-contacto" name="personas" type="number" min="1" step="1" placeholder="2">
+                    </div>
+                </div>
+
+                <div class="contacto-campo">
+                    <label for="mensaje-contacto">Mensaje <span class="requerido" aria-hidden="true">*</span></label>
+                    <textarea id="mensaje-contacto" name="mensaje" rows="6" required minlength="10"
+                              maxlength="500" aria-describedby="contador-contacto"
+                              placeholder="Cuéntanos el lugar que quieres sugerir o tu pregunta..."></textarea>
+                    <small id="contador-contacto">0 / 500</small>
+                </div>
+
+                <div class="contacto-campo">
+                    <label class="contacto-aceptacion">
+                        <input id="aceptacion-contacto" name="aceptacion" type="checkbox" required>
+                        Acepto que usen mis datos solo para responder este mensaje.
+                        <span class="requerido" aria-hidden="true">*</span>
+                    </label>
+                </div>
+
+                <div class="contacto-acciones">
+                    <button id="enviar-contacto" type="submit" disabled>Enviar mensaje <span aria-hidden="true">→</span></button>
+                    <button type="reset">Limpiar</button>
+                </div>
+                <p id="estado-contacto" role="status"></p>
+            </form>
+        </section>
+
+        <aside class="contacto-lateral" aria-labelledby="ubicacion-titulo">
+            <h2 id="ubicacion-titulo">Otras formas de encontrarnos</h2>
+            <div class="contacto-dato">
+                <span aria-hidden="true">⌖</span>
+                <div><strong>Ubicación</strong><p>Santa Cruz de Barahona, República Dominicana</p></div>
+            </div>
+            <div class="contacto-dato">
+                <span aria-hidden="true">◷</span>
+                <div><strong>Respuesta</strong><p>El formulario está en modo demostración.</p></div>
+            </div>
+            <div class="contacto-mapa">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Santa+Cruz+de+Barahona"
+                   target="_blank" rel="noopener">Abrir en Maps <span aria-hidden="true">↗</span></a>
+                <iframe title="Mapa de Santa Cruz de Barahona" loading="lazy"
+                        src="https://maps.google.com/maps?q=Santa+Cruz+de+Barahona%2C+Rep%C3%BAblica+Dominicana&amp;z=13&amp;output=embed"></iframe>
+            </div>
+        </aside>
+    </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><span class="brand-photo"><img src="img/logo-mirador.jpg" alt="" width="48" height="48"></span><span class="brand-text">
+                        Estadías <em>del Sur</em><small>Alojamientos · Restaurantes · Balnearios</small></span></a><p>Alojamientos, mesas y ríos del sur dominicano, reunidos en una guía hecha con cariño desde Barahona.</p>
+        </div><nav aria-label="Navegación del pie de página"><h2>Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Sobre la guía</a></li>
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul></nav><nav aria-label="Categorías del pie de página"><h2>Categorías</h2>
+          <ul>
+            <li><a href="catalog.html?categoria=alojamientos">Alojamientos</a></li>
+            <li><a href="catalog.html?categoria=restaurantes">Restaurantes</a></li>
+            <li><a href="catalog.html?categoria=balnearios">Ríos y balnearios</a></li>
+            <li><a href="catalog.html?categoria=excursiones">Excursiones</a></li>
+          </ul></nav></div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 Estadías del Sur · Proyecto académico UCATEBA</p>
+      </div></footer>
+</body>
+</html>
