@@ -1,13 +1,23 @@
 <!ELEMENT catalogo (lugar, lugar, lugar, lugar, lugar, lugar, lugar*)>
 
-<!ELEMENT lugar (nombre, ubicacion, descripcion, fuente)>
+<!ELEMENT lugar (nombre, ubicacion, direccion?, ideal?, descripcion, foto?, fuente)>
 <!ATTLIST lugar
     id ID #REQUIRED
     categoria (alojamientos | restaurantes | balnearios | excursiones) #REQUIRED
+    favorito (si | no) "no"
 >
 
 <!ELEMENT nombre (#PCDATA)>
 <!ELEMENT ubicacion (#PCDATA)>
+<!ELEMENT direccion (#PCDATA)>
+<!ELEMENT ideal (#PCDATA)>
 <!ELEMENT descripcion (#PCDATA)>
+
+<!ELEMENT foto EMPTY>
+<!ATTLIST foto
+    archivo CDATA #REQUIRED
+    alt CDATA #REQUIRED
+>
+
 <!ELEMENT fuente (#PCDATA)>
 <!ATTLIST fuente nombre CDATA #REQUIRED>

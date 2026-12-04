@@ -1,73 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE catalogo SYSTEM "catalogo.dtd">
 <catalogo>
-    <lugar id="el-quemaito" categoria="alojamientos">
+    <lugar id="el-quemaito" categoria="alojamientos" favorito="si">
         <nombre>Hotel El Quemaito</nombre>
-        <ubicacion>Juan Esteban, km 10 de la carretera Barahona–Paraíso</ubicacion>
+        <ubicacion>Juan Esteban, Barahona</ubicacion>
+        <direccion>Carretera Barahona–Paraíso, km 10</direccion>
+        <ideal>Parejas y escapadas tranquilas</ideal>
         <descripcion>Hotel boutique a poca distancia de la playa El Quemaito.</descripcion>
+        <foto archivo="hotel-el-quemaito.jpg" alt="Piscina y palmeras del Hotel El Quemaito"/>
         <fuente nombre="Hotel El Quemaito">https://hotelelquemaito.com/</fuente>
     </lugar>
 
     <lugar id="costa-larimar" categoria="alojamientos">
         <nombre>Hotel Costa Larimar</nombre>
-        <ubicacion>Avenida Enriquillo núm. 6, Santa Cruz de Barahona</ubicacion>
+        <ubicacion>Santa Cruz de Barahona</ubicacion>
+        <direccion>Avenida Enriquillo núm. 6</direccion>
+        <ideal>Familias y viajes de trabajo</ideal>
         <descripcion>Alojamiento situado en el sector La Playa de Barahona.</descripcion>
+        <foto archivo="hotel-costa-larimar.jpg" alt="Vista exterior del Hotel Costa Larimar"/>
         <fuente nombre="Places to Go RD">https://placestogodr.com/profile/hotel-costa-larimar/barahona</fuente>
     </lugar>
 
     <lugar id="d-sairy-grill" categoria="restaurantes">
         <nombre>D Sairy Grill</nombre>
-        <ubicacion>Calle Nuestra Señora del Rosario, Santa Cruz de Barahona</ubicacion>
-        <descripcion>Restaurante en la ciudad de Barahona con comidas y bebidas.</descripcion>
+        <ubicacion>Santa Cruz de Barahona</ubicacion>
+        <direccion>Calle Nuestra Señora del Rosario, núm. 34A</direccion>
+        <ideal>Cenas en grupo</ideal>
+        <descripcion>Restaurante en el centro de Barahona. Consulta su menú en el sitio del negocio.</descripcion>
+        <foto archivo="d-sairy-grill.jpg" alt="Comedor de D Sairy Grill"/>
         <fuente nombre="D Sairy Grill">https://www.dsairygrill.com/</fuente>
     </lugar>
 
     <lugar id="casa-bonita" categoria="restaurantes">
         <nombre>Restaurante Casa Bonita</nombre>
         <ubicacion>Bahoruco, Barahona</ubicacion>
-        <descripcion>Restaurante dentro de Casa Bonita Tropical Lodge, un alojamiento en la costa de Barahona.</descripcion>
+        <direccion>Carretera de la Costa, km 17</direccion>
+        <ideal>Almuerzo con vista al mar</ideal>
+        <descripcion>Restaurante dentro de Casa Bonita Tropical Lodge. Consulta con el establecimiento antes de visitarlo.</descripcion>
+        <foto archivo="restaurante-casa-bonita.jpg" alt="Vista aérea de Casa Bonita Tropical Lodge"/>
         <fuente nombre="Ecotour Barahona">https://ecotourbarahona.com/es/republica-dominicana/casa-bonita/</fuente>
     </lugar>
 
     <lugar id="pizza-celi" categoria="restaurantes">
         <nombre>Pizza Celi</nombre>
-        <ubicacion>Calle 5ta Avenida, Barahona</ubicacion>
-        <descripcion>Pizzería en Barahona con un menú disponible en su perfil de enlaces.</descripcion>
+        <ubicacion>Barahona</ubicacion>
+        <direccion>Calle 5ta Avenida</direccion>
+        <ideal>Noches de pizza con amigos</ideal>
+        <descripcion>Pizzería para compartir en grupo o pedir para llevar. Puedes consultar su menú en el perfil del negocio.</descripcion>
+        <foto archivo="pizza-celi.jpg" alt="Área de mesas de Pizza Celi"/>
         <fuente nombre="Perfil de Pizza Celi RD">https://beacons.ai/pizzacelird</fuente>
     </lugar>
 
-    <lugar id="san-rafael" categoria="balnearios">
+    <lugar id="san-rafael" categoria="balnearios" favorito="si">
         <nombre>Balneario San Rafael</nombre>
         <ubicacion>Paraíso, Barahona</ubicacion>
-        <descripcion>Piscinas naturales y cascadas junto a la desembocadura del río San Rafael.</descripcion>
+        <direccion>Carretera costera Barahona–Pedernales</direccion>
+        <ideal>Familias y tardes de río</ideal>
+        <descripcion>El río San Rafael llega al mar junto a una playa de piedras, con cascadas y piscinas naturales.</descripcion>
+        <foto archivo="mirador-san-rafael.jpg" alt="Costa de San Rafael vista desde el mirador"/>
         <fuente nombre="Turismo de República Dominicana">https://es.godominicanrepublic.com/que-hacer/san-rafael</fuente>
     </lugar>
 
-    <lugar id="los-patos" categoria="balnearios">
+    <lugar id="los-patos" categoria="balnearios" favorito="si">
         <nombre>Los Patos</nombre>
-        <ubicacion>Carretera costera, Los Patos, Barahona</ubicacion>
-        <descripcion>Balneario de agua fresca cerca del punto donde el río Los Patos se encuentra con el mar.</descripcion>
+        <ubicacion>Los Patos, Paraíso</ubicacion>
+        <direccion>Carretera costera Barahona–Pedernales</direccion>
+        <ideal>Fines de semana en familia</ideal>
+        <descripcion>El río Los Patos forma una piscina natural de agua fresca antes de desembocar en el mar.</descripcion>
+        <foto archivo="balneario-los-patos.jpg" alt="Desembocadura del río Los Patos"/>
         <fuente nombre="Turismo de República Dominicana">https://es.godominicanrepublic.com/que-hacer/los-patos</fuente>
     </lugar>
 
     <lugar id="villa-miriam" categoria="balnearios">
         <nombre>Balneario Villa Miriam</nombre>
-        <ubicacion>San Rafael, Barahona</ubicacion>
+        <ubicacion>San Rafael, Paraíso</ubicacion>
+        <direccion>San Rafael, carretera costera Barahona–Pedernales</direccion>
+        <ideal>Baños de río tranquilos</ideal>
         <descripcion>Piscinas alimentadas por el río San Rafael dentro de una propiedad privada.</descripcion>
+        <foto archivo="balneario-villa-miriam.jpg" alt="Piscinas de Villa Miriam"/>
         <fuente nombre="Turismo de República Dominicana">https://es.godominicanrepublic.com/que-hacer/villa-miriam</fuente>
     </lugar>
 
     <lugar id="centro-historico" categoria="excursiones">
         <nombre>Centro histórico de Barahona</nombre>
-        <ubicacion>Parque Central, Santa Cruz de Barahona</ubicacion>
-        <descripcion>Paseo por el Parque Central y el Palacio Municipal, situado frente al parque.</descripcion>
+        <ubicacion>Santa Cruz de Barahona</ubicacion>
+        <direccion>Parque Central y Palacio Municipal</direccion>
+        <ideal>Recorridos a pie y fotografía</ideal>
+        <descripcion>Paseo a pie por el Parque Central y el Palacio Municipal, situado frente al parque.</descripcion>
+        <foto archivo="centro-barahona.jpg" alt="Calle del centro de Santa Cruz de Barahona"/>
         <fuente nombre="Ayuntamiento Municipal de Barahona">https://ayuntamientobarahona.gob.do/contacto/</fuente>
     </lugar>
 
     <lugar id="lago-enriquillo" categoria="excursiones">
         <nombre>Lago Enriquillo</nombre>
-        <ubicacion>Entre Neiba y La Descubierta</ubicacion>
+        <ubicacion>Región Enriquillo, entre Neiba y La Descubierta</ubicacion>
+        <direccion>Parque Nacional Lago Enriquillo e Isla Cabritos</direccion>
+        <ideal>Excursión de día completo</ideal>
         <descripcion>Parque nacional donde se pueden observar aves, iguanas y cocodrilos americanos.</descripcion>
+        <foto archivo="lago-enriquillo.jpg" alt="Vista aérea del Lago Enriquillo"/>
         <fuente nombre="Ministerio de Medio Ambiente y Recursos Naturales">https://ambiente.gob.do/parque-nacional-lago-enriquillo/</fuente>
     </lugar>
 </catalogo>
