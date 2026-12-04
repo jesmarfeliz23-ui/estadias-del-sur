@@ -44,6 +44,14 @@
     font: 600 1.35rem/1.2 "Fraunces", Georgia, serif;
 }
 
+.visit-table caption small {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
 .visit-table th,
 .visit-table td {
     padding: 0.95rem 1.25rem;
