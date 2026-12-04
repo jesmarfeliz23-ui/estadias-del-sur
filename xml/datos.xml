@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE catalogo SYSTEM "catalogo.dtd">
+<catalogo>
+    <lugar id="el-quemaito" categoria="alojamientos">
+        <nombre>Hotel El Quemaito</nombre>
+        <ubicacion>Juan Esteban, km 10 de la carretera Barahona–Paraíso</ubicacion>
+        <descripcion>Hotel boutique a poca distancia de la playa El Quemaito.</descripcion>
+        <fuente nombre="Hotel El Quemaito">https://hotelelquemaito.com/</fuente>
+    </lugar>
+
+    <lugar id="costa-larimar" categoria="alojamientos">
+        <nombre>Hotel Costa Larimar</nombre>
+        <ubicacion>Avenida Enriquillo núm. 6, Santa Cruz de Barahona</ubicacion>
+        <descripcion>Alojamiento situado en el sector La Playa de Barahona.</descripcion>
+        <fuente nombre="Places to Go RD">https://placestogodr.com/profile/hotel-costa-larimar/barahona</fuente>
+    </lugar>
+
+    <lugar id="d-sairy-grill" categoria="restaurantes">
+        <nombre>D Sairy Grill</nombre>
+        <ubicacion>Calle Nuestra Señora del Rosario, Santa Cruz de Barahona</ubicacion>
+        <descripcion>Restaurante en la ciudad de Barahona con comidas y bebidas.</descripcion>
+        <fuente nombre="D Sairy Grill">https://www.dsairygrill.com/</fuente>
+    </lugar>
+
+    <lugar id="casa-bonita" categoria="restaurantes">
+        <nombre>Restaurante Casa Bonita</nombre>
+        <ubicacion>Bahoruco, Barahona</ubicacion>
+        <descripcion>Restaurante dentro de Casa Bonita Tropical Lodge, un alojamiento en la costa de Barahona.</descripcion>
+        <fuente nombre="Ecotour Barahona">https://ecotourbarahona.com/es/republica-dominicana/casa-bonita/</fuente>
+    </lugar>
+
+    <lugar id="pizza-celi" categoria="restaurantes">
+        <nombre>Pizza Celi</nombre>
+        <ubicacion>Calle 5ta Avenida, Barahona</ubicacion>
+        <descripcion>Pizzería en Barahona con un menú disponible en su perfil de enlaces.</descripcion>
+        <fuente nombre="Perfil de Pizza Celi RD">https://beacons.ai/pizzacelird</fuente>
+    </lugar>
+
+    <lugar id="san-rafael" categoria="balnearios">
+        <nombre>Balneario San Rafael</nombre>
+        <ubicacion>Paraíso, Barahona</ubicacion>
+        <descripcion>Piscinas naturales y cascadas junto a la desembocadura del río San Rafael.</descripcion>
+        <fuente nombre="Turismo de República Dominicana">https://es.godominicanrepublic.com/que-hacer/san-rafael</fuente>
+    </lugar>
+
+    <lugar id="los-patos" categoria="balnearios">
+        <nombre>Los Patos</nombre>
+        <ubicacion>Carretera costera, Los Patos, Barahona</ubicacion>
+        <descripcion>Balneario de agua fresca cerca del punto donde el río Los Patos se encuentra con el mar.</descripcion>
+        <fuente nombre="Turismo de República Dominicana">https://es.godominicanrepublic.com/que-hacer/los-patos</fuente>
+    </lugar>
+
+    <lugar id="villa-miriam" categoria="balnearios">
+        <nombre>Balneario Villa Miriam</nombre>
+        <ubicacion>San Rafael, Barahona</ubicacion>
+        <descripcion>Piscinas alimentadas por el río San Rafael dentro de una propiedad privada.</descripcion>
+        <fuente nombre="Turismo de República Dominicana">https://es.godominicanrepublic.com/que-hacer/villa-miriam</fuente>
+    </lugar>
+
+    <lugar id="centro-historico" categoria="excursiones">
+        <nombre>Centro histórico de Barahona</nombre>
+        <ubicacion>Parque Central, Santa Cruz de Barahona</ubicacion>
+        <descripcion>Paseo por el Parque Central y el Palacio Municipal, situado frente al parque.</descripcion>
+        <fuente nombre="Ayuntamiento Municipal de Barahona">https://ayuntamientobarahona.gob.do/contacto/</fuente>
+    </lugar>
+
+    <lugar id="lago-enriquillo" categoria="excursiones">
+        <nombre>Lago Enriquillo</nombre>
+        <ubicacion>Entre Neiba y La Descubierta</ubicacion>
+        <descripcion>Parque nacional donde se pueden observar aves, iguanas y cocodrilos americanos.</descripcion>
+        <fuente nombre="Ministerio de Medio Ambiente y Recursos Naturales">https://ambiente.gob.do/parque-nacional-lago-enriquillo/</fuente>
+    </lugar>
+</catalogo>

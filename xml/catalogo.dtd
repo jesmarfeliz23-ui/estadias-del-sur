@@ -1,0 +1,13 @@
+<!ELEMENT catalogo (lugar, lugar, lugar, lugar, lugar, lugar, lugar*)>
+
+<!ELEMENT lugar (nombre, ubicacion, descripcion, fuente)>
+<!ATTLIST lugar
+    id ID #REQUIRED
+    categoria (alojamientos | restaurantes | balnearios | excursiones) #REQUIRED
+>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT ubicacion (#PCDATA)>
+<!ELEMENT descripcion (#PCDATA)>
+<!ELEMENT fuente (#PCDATA)>
+<!ATTLIST fuente nombre CDATA #REQUIRED>
