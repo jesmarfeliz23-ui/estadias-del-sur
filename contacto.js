@@ -77,7 +77,10 @@ formulario.addEventListener("submit", (evento) => {
         return;
     }
 
-    estado.textContent = "Los datos son válidos. Este formulario de demostración no envía mensajes.";
+    const nombre = document.getElementById("nombre-contacto").value.trim();
+    formulario.reset();
+    actualizarContador();
+    estado.textContent = `¡Gracias, ${nombre}! Los datos son válidos. Este formulario es una demostración.`;
 });
 
 formulario.addEventListener("reset", () => {

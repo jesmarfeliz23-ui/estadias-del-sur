@@ -281,3 +281,26 @@
         display: none;
     }
 }
+
+/* Confirmación del formulario de Contacto */
+#estado-contacto:not(:empty) {
+    justify-self: start;
+    box-sizing: border-box;
+    max-width: 24rem;
+    margin: 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid #d3e8d7;
+    border-radius: .85rem;
+    background: #e4f1e7;
+    color: #245136;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#estado-contacto:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
