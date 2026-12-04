@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo · Estadías del Sur</title>
     <link rel="stylesheet" href="styles.css">
-  </head>
+    <link rel="stylesheet" href="catalogo.css"><script src="catalogo.js" defer></script></head>
   <body><header class="site-header"><div class="wrap nav-bar"><a class="brand" href="index.html"><span class="brand-photo"><img src="img/logo-mirador.jpg" alt="" width="48" height="48"></span><span class="brand-text">
                                 Estadías <em>del Sur</em><small>Alojamientos · Restaurantes · Balnearios</small></span></a><nav class="main-nav" aria-label="Navegación principal"><ul>
             <li><a href="index.html">Inicio</a></li>
@@ -16,7 +16,10 @@
           </ul></nav></div></header><main><section class="catalog-section" aria-labelledby="catalogo-titulo"><div class="wrap">
           <p class="kicker">Catálogo</p>
           <h1 id="catalogo-titulo">Explora Barahona</h1>
-          <p>10 lugares para descubrir</p>
+          <div id="catalog-tools" class="catalog-tools" hidden="hidden">
+            <div class="catalog-filters" role="group" aria-label="Filtrar por categoría"><button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="alojamientos" aria-pressed="false">Alojamientos</button><button type="button" data-filtro="restaurantes" aria-pressed="false">Restaurantes</button><button type="button" data-filtro="balnearios" aria-pressed="false">Ríos y balnearios</button><button type="button" data-filtro="excursiones" aria-pressed="false">Excursiones</button></div><label for="buscar-lugar">Buscar un lugar</label><input id="buscar-lugar" type="search" placeholder="Ej. San Rafael"></div>
+          <p id="catalog-count" role="status">10 lugares para descubrir</p>
+          <p id="catalog-empty" hidden="hidden">No hay lugares que coincidan con la búsqueda.</p>
           <div class="catalog-grid"><article class="catalog-card" id="el-quemaito" data-categoria="alojamientos"><h2>Hotel El Quemaito</h2>
               <p class="catalog-location">Juan Esteban, km 10 de la carretera Barahona–Paraíso</p>
               <p>Hotel boutique a poca distancia de la playa El Quemaito.</p><a href="https://hotelelquemaito.com/">Consultar fuente: Hotel El Quemaito</a></article><article class="catalog-card" id="costa-larimar" data-categoria="alojamientos"><h2>Hotel Costa Larimar</h2>

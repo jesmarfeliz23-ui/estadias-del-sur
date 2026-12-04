@@ -1,0 +1,93 @@
+.catalog-section {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.catalog-section h1 {
+    margin: 0.65rem 0 1.5rem;
+    font: 600 clamp(2.4rem, 6vw, 4.25rem)/1.05 "Fraunces", Georgia, serif;
+}
+
+.catalog-tools {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+}
+
+.catalog-tools[hidden],
+.catalog-card[hidden] {
+    display: none;
+}
+
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.catalog-filters button,
+#buscar-lugar {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+}
+
+.catalog-filters button {
+    cursor: pointer;
+}
+
+.catalog-filters button:hover {
+    background: var(--plum-tint);
+}
+
+.catalog-filters button[aria-pressed="true"] {
+    background: var(--plum);
+    color: var(--white);
+}
+
+.catalog-grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.catalog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--white);
+}
+
+.catalog-card h2 {
+    margin: 0;
+    font: 600 1.5rem/1.2 "Fraunces", Georgia, serif;
+}
+
+.catalog-card p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.55;
+}
+
+.catalog-card a {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    color: var(--plum);
+    text-underline-offset: 0.2em;
+}
+
+@media (min-width: 600px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
