@@ -6,40 +6,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo · Estadías del Sur</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="catalogo.css"><script src="catalogo.js" defer></script></head>
+    <link rel="stylesheet" href="catalogo.css"><script src="catalogo.js" defer></script><link rel="stylesheet" href="cierre.css">
+  </head>
   <body><header class="site-header"><div class="wrap nav-bar"><a class="brand" href="index.html"><span class="brand-photo"><img src="img/logo-mirador.jpg" alt="" width="48" height="48"></span><span class="brand-text">
                                 Estadías <em>del Sur</em><small>Alojamientos · Restaurantes · Balnearios</small></span></a><nav class="main-nav" aria-label="Navegación principal"><ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="about.html">Sobre la guía</a></li>
             <li><a href="catalog.html" aria-current="page">Catálogo</a></li>
             <li><a href="contact.html">Contacto</a></li>
-          </ul></nav></div></header><main><section class="catalog-section" aria-labelledby="catalogo-titulo"><div class="wrap">
-          <p class="kicker">Catálogo</p>
-          <h1 id="catalogo-titulo">Explora Barahona</h1>
-          <div id="catalog-tools" class="catalog-tools" hidden="hidden">
-            <div class="catalog-filters" role="group" aria-label="Filtrar por categoría"><button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="alojamientos" aria-pressed="false">Alojamientos</button><button type="button" data-filtro="restaurantes" aria-pressed="false">Restaurantes</button><button type="button" data-filtro="balnearios" aria-pressed="false">Ríos y balnearios</button><button type="button" data-filtro="excursiones" aria-pressed="false">Excursiones</button></div><label for="buscar-lugar">Buscar un lugar</label><input id="buscar-lugar" type="search" placeholder="Ej. San Rafael"></div>
-          <p id="catalog-count" role="status">10 lugares para descubrir</p>
-          <p id="catalog-empty" hidden="hidden">No hay lugares que coincidan con la búsqueda.</p>
-          <div class="catalog-grid"><article class="catalog-card" id="el-quemaito" data-categoria="alojamientos"><h2>Hotel El Quemaito</h2>
-              <p class="catalog-location">Juan Esteban, km 10 de la carretera Barahona–Paraíso</p>
-              <p>Hotel boutique a poca distancia de la playa El Quemaito.</p><a href="https://hotelelquemaito.com/">Consultar fuente: Hotel El Quemaito</a></article><article class="catalog-card" id="costa-larimar" data-categoria="alojamientos"><h2>Hotel Costa Larimar</h2>
-              <p class="catalog-location">Avenida Enriquillo núm. 6, Santa Cruz de Barahona</p>
-              <p>Alojamiento situado en el sector La Playa de Barahona.</p><a href="https://placestogodr.com/profile/hotel-costa-larimar/barahona">Consultar fuente: Places to Go RD</a></article><article class="catalog-card" id="d-sairy-grill" data-categoria="restaurantes"><h2>D Sairy Grill</h2>
-              <p class="catalog-location">Calle Nuestra Señora del Rosario, Santa Cruz de Barahona</p>
-              <p>Restaurante en la ciudad de Barahona con comidas y bebidas.</p><a href="https://www.dsairygrill.com/">Consultar fuente: D Sairy Grill</a></article><article class="catalog-card" id="casa-bonita" data-categoria="restaurantes"><h2>Restaurante Casa Bonita</h2>
-              <p class="catalog-location">Bahoruco, Barahona</p>
-              <p>Restaurante dentro de Casa Bonita Tropical Lodge, un alojamiento en la costa de Barahona.</p><a href="https://ecotourbarahona.com/es/republica-dominicana/casa-bonita/">Consultar fuente: Ecotour Barahona</a></article><article class="catalog-card" id="pizza-celi" data-categoria="restaurantes"><h2>Pizza Celi</h2>
-              <p class="catalog-location">Calle 5ta Avenida, Barahona</p>
-              <p>Pizzería en Barahona con un menú disponible en su perfil de enlaces.</p><a href="https://beacons.ai/pizzacelird">Consultar fuente: Perfil de Pizza Celi RD</a></article><article class="catalog-card" id="san-rafael" data-categoria="balnearios"><h2>Balneario San Rafael</h2>
-              <p class="catalog-location">Paraíso, Barahona</p>
-              <p>Piscinas naturales y cascadas junto a la desembocadura del río San Rafael.</p><a href="https://es.godominicanrepublic.com/que-hacer/san-rafael">Consultar fuente: Turismo de República Dominicana</a></article><article class="catalog-card" id="los-patos" data-categoria="balnearios"><h2>Los Patos</h2>
-              <p class="catalog-location">Carretera costera, Los Patos, Barahona</p>
-              <p>Balneario de agua fresca cerca del punto donde el río Los Patos se encuentra con el mar.</p><a href="https://es.godominicanrepublic.com/que-hacer/los-patos">Consultar fuente: Turismo de República Dominicana</a></article><article class="catalog-card" id="villa-miriam" data-categoria="balnearios"><h2>Balneario Villa Miriam</h2>
-              <p class="catalog-location">San Rafael, Barahona</p>
-              <p>Piscinas alimentadas por el río San Rafael dentro de una propiedad privada.</p><a href="https://es.godominicanrepublic.com/que-hacer/villa-miriam">Consultar fuente: Turismo de República Dominicana</a></article><article class="catalog-card" id="centro-historico" data-categoria="excursiones"><h2>Centro histórico de Barahona</h2>
-              <p class="catalog-location">Parque Central, Santa Cruz de Barahona</p>
-              <p>Paseo por el Parque Central y el Palacio Municipal, situado frente al parque.</p><a href="https://ayuntamientobarahona.gob.do/contacto/">Consultar fuente: Ayuntamiento Municipal de Barahona</a></article><article class="catalog-card" id="lago-enriquillo" data-categoria="excursiones"><h2>Lago Enriquillo</h2>
-              <p class="catalog-location">Entre Neiba y La Descubierta</p>
-              <p>Parque nacional donde se pueden observar aves, iguanas y cocodrilos americanos.</p><a href="https://ambiente.gob.do/parque-nacional-lago-enriquillo/">Consultar fuente: Ministerio de Medio Ambiente y Recursos Naturales</a></article></div>
-        </div></section></main></body>
+          </ul></nav></div></header><main class="catalog-section"><div class="wrap"><section class="catalog-hero" aria-labelledby="catalogo-titulo"><nav aria-label="Ubicación en el sitio"><a href="index.html">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Catálogo</span></nav><p class="kicker">Catálogo de lugares</p>
+          <h1 id="catalogo-titulo">Encuentra tu lugar</h1>
+          <p>Filtra por categoría o busca por nombre.</p></section><div id="catalog-tools" class="catalog-tools" hidden="hidden">
+          <div class="catalog-filters" role="group" aria-label="Filtrar por categoría"><button type="button" data-filtro="todos" aria-pressed="true">Todos <span>10</span></button><button type="button" data-filtro="alojamientos" aria-pressed="false">Alojamientos <span>2</span></button><button type="button" data-filtro="restaurantes" aria-pressed="false">Restaurantes <span>3</span></button><button type="button" data-filtro="balnearios" aria-pressed="false">Balnearios <span>3</span></button><button type="button" data-filtro="excursiones" aria-pressed="false">Excursiones <span>2</span></button></div>
+          <div class="catalog-search"><label for="buscar-lugar">Buscar un lugar</label><input id="buscar-lugar" type="search" placeholder="Ej. San Rafael"></div>
+        </div>
+        <p id="catalog-count" role="status">10 lugares para descubrir</p>
+        <p id="catalog-empty" hidden="hidden">
+                            No hay lugares que coincidan con esta búsqueda.
+                        </p>
+        <div class="catalog-resumen" role="region" aria-labelledby="catalog-resumen-titulo" tabindex="0">
+          <table id="tabla-lugares">
+            <caption><strong id="catalog-resumen-titulo">Resumen de lugares de la guía</strong><small>10 lugares, ordenados por categoría</small></caption>
+            <thead>
+              <tr>
+                <th scope="col">Lugar</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Municipio</th>
+                <th scope="col">Dirección</th>
+                <th scope="col">Ideal para</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-lugar="costa-larimar">
+                <th scope="row">Hotel Costa Larimar</th>
+                <td>Alojamiento</td>
+                <td>Santa Cruz de Barahona</td>
+                <td>Avenida Enriquillo núm. 6</td>
+                <td>Familias y viajes de trabajo</td>
+              </tr>
+              <tr data-lugar="el-quemaito">
+                <th scope="row">Hotel El Quemaito</th>
+                <td>Alojamiento</td>
+                <td>Juan Esteban, Barahona</td>
+                <td>Carretera Barahona–Paraíso, km 10</td>
+                <td>Parejas y escapadas tranquilas</td>
+              </tr>
+              <tr data-lugar="san-rafael">
+                <th scope="row">Balneario San Rafael</th>
+                <td>Río y balneario</td>
+                <td>Paraíso, Barahona</td>
+                <td>Carretera costera Barahona–Pedernales</td>
+                <td>Familias y tardes de río</td>
+              </tr>
+              <tr data-lugar="villa-miriam">
+                <th scope="row">Balneario Villa Miriam</th>
+                <td>Río y balneario</td>
+                <td>San Rafael, Paraíso</td>
+                <td>San Rafael, carretera costera Barahona–Pedernales</td>
+                <td>Baños de río tranquilos</td>
+              </tr>
+              <tr data-lugar="los-patos">
+                <th scope="row">Los Patos</th>
+                <td>Río y balneario</td>
+                <td>Los Patos, Paraíso</td>
+                <td>Carretera costera Barahona–Pedernales</td>
+                <td>Fines de semana en familia</td>
+              </tr>
+              <tr data-lugar="centro-historico">
+                <th scope="row">Centro histórico de Barahona</th>
+                <td>Excursión</td>
+                <td>Santa Cruz de Barahona</td>
+                <td>Parque Central y Palacio Municipal</td>
+                <td>Recorridos a pie y fotografía</td>
+              </tr>
+              <tr data-lugar="lago-enriquillo">
+                <th scope="row">Lago Enriquillo</th>
+                <td>Excursión</td>
+                <td>Región Enriquillo, entre Neiba y La Descubierta</td>
+                <td>Parque Nacional Lago Enriquillo e Isla Cabritos</td>
+                <td>Excursión de día completo</td>
+              </tr>
+              <tr data-lugar="d-sairy-grill">
+                <th scope="row">D Sairy Grill</th>
+                <td>Restaurante</td>
+                <td>Santa Cruz de Barahona</td>
+                <td>Calle Nuestra Señora del Rosario, núm. 34A</td>
+                <td>Cenas en grupo</td>
+              </tr>
+              <tr data-lugar="pizza-celi">
+                <th scope="row">Pizza Celi</th>
+                <td>Restaurante</td>
+                <td>Barahona</td>
+                <td>Calle 5ta Avenida</td>
+                <td>Noches de pizza con amigos</td>
+              </tr>
+              <tr data-lugar="casa-bonita">
+                <th scope="row">Restaurante Casa Bonita</th>
+                <td>Restaurante</td>
+                <td>Bahoruco, Barahona</td>
+                <td>Carretera de la Costa, km 17</td>
+                <td>Almuerzo con vista al mar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="catalog-grid"><article class="catalog-card" id="el-quemaito" data-categoria="alojamientos" data-direccion="Carretera Barahona–Paraíso, km 10" data-ideal="Parejas y escapadas tranquilas"><img class="catalog-photo" src="img/hotel-el-quemaito.jpg" alt="Piscina y palmeras del Hotel El Quemaito" loading="lazy"><h2>Hotel El Quemaito</h2>
+            <p class="catalog-location">Juan Esteban, Barahona</p>
+            <p class="catalog-description">Hotel boutique a poca distancia de la playa El Quemaito.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Hotel El Quemaito">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://hotelelquemaito.com/">Consultar fuente: Hotel El Quemaito</a></article><article class="catalog-card" id="costa-larimar" data-categoria="alojamientos" data-direccion="Avenida Enriquillo núm. 6" data-ideal="Familias y viajes de trabajo"><img class="catalog-photo" src="img/hotel-costa-larimar.jpg" alt="Vista exterior del Hotel Costa Larimar" loading="lazy"><h2>Hotel Costa Larimar</h2>
+            <p class="catalog-location">Santa Cruz de Barahona</p>
+            <p class="catalog-description">Alojamiento situado en el sector La Playa de Barahona.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Hotel Costa Larimar">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://placestogodr.com/profile/hotel-costa-larimar/barahona">Consultar fuente: Places to Go RD</a></article><article class="catalog-card" id="d-sairy-grill" data-categoria="restaurantes" data-direccion="Calle Nuestra Señora del Rosario, núm. 34A" data-ideal="Cenas en grupo"><img class="catalog-photo" src="img/d-sairy-grill.jpg" alt="Comedor de D Sairy Grill" loading="lazy"><h2>D Sairy Grill</h2>
+            <p class="catalog-location">Santa Cruz de Barahona</p>
+            <p class="catalog-description">Restaurante en el centro de Barahona. Consulta su menú en el sitio del negocio.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de D Sairy Grill">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://www.dsairygrill.com/">Consultar fuente: D Sairy Grill</a></article><article class="catalog-card" id="casa-bonita" data-categoria="restaurantes" data-direccion="Carretera de la Costa, km 17" data-ideal="Almuerzo con vista al mar"><img class="catalog-photo" src="img/restaurante-casa-bonita.jpg" alt="Vista aérea de Casa Bonita Tropical Lodge" loading="lazy"><h2>Restaurante Casa Bonita</h2>
+            <p class="catalog-location">Bahoruco, Barahona</p>
+            <p class="catalog-description">Restaurante dentro de Casa Bonita Tropical Lodge. Consulta con el establecimiento antes de visitarlo.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Restaurante Casa Bonita">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://ecotourbarahona.com/es/republica-dominicana/casa-bonita/">Consultar fuente: Ecotour Barahona</a></article><article class="catalog-card" id="pizza-celi" data-categoria="restaurantes" data-direccion="Calle 5ta Avenida" data-ideal="Noches de pizza con amigos"><img class="catalog-photo" src="img/pizza-celi.jpg" alt="Área de mesas de Pizza Celi" loading="lazy"><h2>Pizza Celi</h2>
+            <p class="catalog-location">Barahona</p>
+            <p class="catalog-description">Pizzería para compartir en grupo o pedir para llevar. Puedes consultar su menú en el perfil del negocio.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Pizza Celi">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://beacons.ai/pizzacelird">Consultar fuente: Perfil de Pizza Celi RD</a></article><article class="catalog-card" id="san-rafael" data-categoria="balnearios" data-direccion="Carretera costera Barahona–Pedernales" data-ideal="Familias y tardes de río"><img class="catalog-photo" src="img/mirador-san-rafael.jpg" alt="Costa de San Rafael vista desde el mirador" loading="lazy"><h2>Balneario San Rafael</h2>
+            <p class="catalog-location">Paraíso, Barahona</p>
+            <p class="catalog-description">El río San Rafael llega al mar junto a una playa de piedras, con cascadas y piscinas naturales.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Balneario San Rafael">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://es.godominicanrepublic.com/que-hacer/san-rafael">Consultar fuente: Turismo de República Dominicana</a></article><article class="catalog-card" id="los-patos" data-categoria="balnearios" data-direccion="Carretera costera Barahona–Pedernales" data-ideal="Fines de semana en familia"><img class="catalog-photo" src="img/balneario-los-patos.jpg" alt="Desembocadura del río Los Patos" loading="lazy"><h2>Los Patos</h2>
+            <p class="catalog-location">Los Patos, Paraíso</p>
+            <p class="catalog-description">El río Los Patos forma una piscina natural de agua fresca antes de desembocar en el mar.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Los Patos">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://es.godominicanrepublic.com/que-hacer/los-patos">Consultar fuente: Turismo de República Dominicana</a></article><article class="catalog-card" id="villa-miriam" data-categoria="balnearios" data-direccion="San Rafael, carretera costera Barahona–Pedernales" data-ideal="Baños de río tranquilos"><img class="catalog-photo" src="img/balneario-villa-miriam.jpg" alt="Piscinas de Villa Miriam" loading="lazy"><h2>Balneario Villa Miriam</h2>
+            <p class="catalog-location">San Rafael, Paraíso</p>
+            <p class="catalog-description">Piscinas alimentadas por el río San Rafael dentro de una propiedad privada.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Balneario Villa Miriam">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://es.godominicanrepublic.com/que-hacer/villa-miriam">Consultar fuente: Turismo de República Dominicana</a></article><article class="catalog-card" id="centro-historico" data-categoria="excursiones" data-direccion="Parque Central y Palacio Municipal" data-ideal="Recorridos a pie y fotografía"><img class="catalog-photo" src="img/centro-barahona.jpg" alt="Calle del centro de Santa Cruz de Barahona" loading="lazy"><h2>Centro histórico de Barahona</h2>
+            <p class="catalog-location">Santa Cruz de Barahona</p>
+            <p class="catalog-description">Paseo a pie por el Parque Central y el Palacio Municipal, situado frente al parque.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Centro histórico de Barahona">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://ayuntamientobarahona.gob.do/contacto/">Consultar fuente: Ayuntamiento Municipal de Barahona</a></article><article class="catalog-card" id="lago-enriquillo" data-categoria="excursiones" data-direccion="Parque Nacional Lago Enriquillo e Isla Cabritos" data-ideal="Excursión de día completo"><img class="catalog-photo" src="img/lago-enriquillo.jpg" alt="Vista aérea del Lago Enriquillo" loading="lazy"><h2>Lago Enriquillo</h2>
+            <p class="catalog-location">Región Enriquillo, entre Neiba y La Descubierta</p>
+            <p class="catalog-description">Parque nacional donde se pueden observar aves, iguanas y cocodrilos americanos.</p><button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de Lago Enriquillo">
+                Ver ficha <span aria-hidden="true">→</span></button><a class="catalog-source" href="https://ambiente.gob.do/parque-nacional-lago-enriquillo/">Consultar fuente: Ministerio de Medio Ambiente y Recursos Naturales</a></article></div>
+      </div><dialog id="catalog-dialog" class="ficha-modal" aria-labelledby="ficha-titulo"><div class="ficha-contenido">
+          <form method="dialog" class="ficha-cierre"><button type="submit" aria-label="Cerrar ficha" autofocus="autofocus">×</button></form>
+          <div class="ficha-media"><img id="ficha-foto" class="ficha-foto" alt=""></div>
+          <div class="ficha-texto"><span id="ficha-categoria" class="ficha-categoria"></span><h2 id="ficha-titulo"></h2>
+            <p id="ficha-descripcion" class="ficha-descripcion"></p>
+            <dl class="ficha-datos">
+              <div>
+                <dt>Municipio o zona</dt>
+                <dd id="ficha-ubicacion"></dd>
+              </div>
+              <div>
+                <dt>Dirección</dt>
+                <dd id="ficha-direccion"></dd>
+              </div>
+              <div>
+                <dt>Ideal para</dt>
+                <dd id="ficha-ideal"></dd>
+              </div>
+            </dl>
+            <div class="ficha-enlaces"><a id="ficha-mapa" class="ficha-mapa" target="_blank" rel="noopener">
+                                        Cómo llegar
+                                    </a><a id="ficha-fuente" class="ficha-fuente" target="_blank" rel="noopener">
+                                        Consultar fuente
+                                    </a></div>
+          </div>
+        </div></dialog></main><footer class="site-footer"><div class="wrap footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><span class="brand-photo"><img src="img/logo-mirador.jpg" alt="" width="48" height="48"></span><span class="brand-text">
+                        Estadías <em>del Sur</em><small>Alojamientos · Restaurantes · Balnearios</small></span></a><p>Alojamientos, mesas y ríos del sur dominicano, reunidos en una guía hecha con cariño desde Barahona.</p>
+        </div><nav aria-label="Navegación del pie de página"><h2>Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Sobre la guía</a></li>
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul></nav><nav aria-label="Categorías del pie de página"><h2>Categorías</h2>
+          <ul>
+            <li><a href="catalog.html?categoria=alojamientos">Alojamientos</a></li>
+            <li><a href="catalog.html?categoria=restaurantes">Restaurantes</a></li>
+            <li><a href="catalog.html?categoria=balnearios">Ríos y balnearios</a></li>
+            <li><a href="catalog.html?categoria=excursiones">Excursiones</a></li>
+          </ul></nav></div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 Estadías del Sur · Proyecto académico UCATEBA</p>
+      </div></footer></body>
 </html>

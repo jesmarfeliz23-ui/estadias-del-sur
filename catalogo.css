@@ -1,21 +1,310 @@
-.catalog-section {
-    padding-block: clamp(2.5rem, 6vw, 5rem);
-}
-
-.catalog-section h1 {
-    margin: 0.65rem 0 1.5rem;
-    font: 600 clamp(2.4rem, 6vw, 4.25rem)/1.05 "Fraunces", Georgia, serif;
-}
-
-.catalog-tools {
+.catalog-grid {
     display: grid;
-    justify-items: start;
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
 }
 
-.catalog-tools[hidden],
+.catalog-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding-bottom: 1.5rem;
+    border: 1px solid var(--line, #e6dce8);
+    border-radius: 1.5rem;
+    background: #fff;
+}
+
 .catalog-card[hidden] {
     display: none;
+}
+
+.catalog-card .catalog-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.catalog-card h2 {
+    margin: 1.25rem 1.5rem 0.5rem;
+}
+
+.catalog-card .catalog-location,
+.catalog-card .catalog-description {
+    margin: 0 1.5rem 0.75rem;
+}
+
+.catalog-card .catalog-location {
+    color: var(--plum, #563978);
+    font-weight: 600;
+}
+
+.catalog-card .catalog-description {
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.catalog-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.15;
+}
+
+.catalog-card .catalog-ver-ficha:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    width: fit-content;
+    min-height: 44px;
+    margin: auto 1.5rem 0;
+    padding: 0.65rem 1.2rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--plum, #563978);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.catalog-card .catalog-ver-ficha:hover {
+    background: #432b60;
+}
+
+.catalog-card .catalog-ver-ficha:focus-visible {
+    outline: 2px solid var(--plum, #563978);
+    outline-offset: 3px;
+}
+
+/* Ventana de detalle del catalogo */
+#catalog-dialog {
+    --ficha-acento: var(--plum, #563978);
+    box-sizing: border-box;
+    width: min(60rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.75rem;
+    background: #fff;
+    color: var(--ink, #2b2234);
+    box-shadow: 0 1.5rem 4rem rgb(34 23 44 / 24%);
+}
+
+#catalog-dialog::backdrop {
+    background: rgb(43 30 51 / 55%);
+    backdrop-filter: blur(4px);
+}
+
+#catalog-dialog[open],
+#catalog-dialog .ficha-contenido:has(#ficha-foto) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#catalog-dialog > .ficha-contenido:has(#ficha-foto) {
+    grid-column: 1 / -1;
+}
+
+#catalog-dialog #ficha-foto {
+    display: block;
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+}
+
+#catalog-dialog :is(div, section):has(> #ficha-foto):not(:has(h2)) {
+    position: relative;
+    min-width: 0;
+}
+
+#catalog-dialog :is(div, section):has(> h2):not(:has(#ficha-foto)) {
+    min-width: 0;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+#catalog-dialog h2 {
+    margin: 0.65rem 0 0.85rem;
+    font: 700 clamp(1.85rem, 4vw, 2.75rem) / 1.08 Georgia, serif;
+}
+
+#catalog-dialog p {
+    line-height: 1.65;
+}
+
+#catalog-dialog #ficha-categoria {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: #eee7f5;
+    color: var(--ficha-acento);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+#catalog-dialog dl {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.75fr) minmax(0, 1.25fr);
+    margin: 1.25rem 0;
+}
+
+#catalog-dialog dl > div {
+    display: contents;
+}
+
+#catalog-dialog dt,
+#catalog-dialog dd {
+    margin: 0;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #ece6ef;
+}
+
+#catalog-dialog dt {
+    padding-right: 0.75rem;
+    color: var(--ficha-acento);
+    font-weight: 700;
+}
+
+#catalog-dialog a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0.25rem 0.4rem 0.25rem 0;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--ficha-acento);
+    border-radius: 999px;
+    color: var(--ficha-acento);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#catalog-dialog a[href*="google.com/maps"] {
+    background: var(--ficha-acento);
+    color: #fff;
+}
+
+#catalog-dialog form[method="dialog"] {
+    position: absolute;
+    z-index: 1;
+    inset: 0.8rem 0.8rem auto auto;
+    margin: 0;
+}
+
+#catalog-dialog form[method="dialog"] button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink, #2b2234);
+    font: inherit;
+    font-size: 1.5rem;
+    box-shadow: 0 3px 14px rgb(34 23 44 / 16%);
+    cursor: pointer;
+}
+
+@media (min-width: 760px) {
+    #catalog-dialog[open],
+    #catalog-dialog .ficha-contenido:has(#ficha-foto) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    #catalog-dialog #ficha-foto {
+        height: 100%;
+        min-height: 30rem;
+    }
+
+    #catalog-dialog :is(div, section):has(> h2):not(:has(#ficha-foto)) {
+        padding-top: 3.5rem;
+    }
+}
+
+#catalog-dialog {
+    --ficha-alto-foto: clamp(24rem, 72dvh, 36rem);
+    overflow-y: auto;
+}
+
+#catalog-dialog h2 {
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+}
+
+#catalog-dialog #ficha-categoria {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 0.75rem;
+}
+
+@media (min-width: 760px) {
+    #catalog-dialog #ficha-foto {
+        height: var(--ficha-alto-foto);
+        min-height: 0;
+    }
+
+    #catalog-dialog :is(div, section):has(> h2):not(:has(#ficha-foto)) {
+        padding-top: 2.4rem;
+    }
+}
+
+.catalog-hero {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: clamp(20rem, 40vw, 26rem);
+    margin: 1.25rem 0 clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 1.75rem;
+    background:
+        linear-gradient(90deg, rgb(27 20 36 / 78%), rgb(27 20 36 / 34%)),
+        #312638 url("img/mirador-san-rafael.jpg") center / cover no-repeat;
+    color: #fff;
+}
+
+.catalog-hero a {
+    color: inherit;
+}
+
+.catalog-hero .kicker {
+    margin: 0.5rem 0;
+    color: #ffcf70;
+}
+
+.catalog-hero h1 {
+    max-width: 11ch;
+    margin: 0;
+    color: inherit;
+    font: 700 clamp(2.5rem, 6vw, 5.5rem) / 0.98 Georgia, serif;
+}
+
+.catalog-hero p:last-child {
+    margin-bottom: 0;
+}
+
+.catalog-toolbar,
+main div:has(> .catalog-filters):has(#buscar-lugar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line, #e6dce8);
+    border-radius: 1.4rem;
+    background: #fcf8f4;
 }
 
 .catalog-filters {
@@ -26,11 +315,13 @@
 
 .catalog-filters button,
 #buscar-lugar {
-    padding: 0.65rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 2rem;
-    background: var(--white);
-    color: var(--ink);
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--line, #e6dce8);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink, #2b2234);
     font: inherit;
 }
 
@@ -38,56 +329,513 @@
     cursor: pointer;
 }
 
-.catalog-filters button:hover {
-    background: var(--plum-tint);
-}
-
 .catalog-filters button[aria-pressed="true"] {
-    background: var(--plum);
-    color: var(--white);
+    background: var(--plum, #563978);
+    color: #fff;
 }
 
-.catalog-grid {
-    display: grid;
-    gap: 1.25rem;
+#buscar-lugar {
+    width: min(100%, 15rem);
 }
 
-.catalog-card {
+.catalog-filters button:focus-visible,
+#buscar-lugar:focus-visible {
+    outline: 2px solid var(--plum, #563978);
+    outline-offset: 2px;
+}
+
+/* Iconos de la ventana de detalle */
+#catalog-dialog {
+    --icono-ubicacion: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+    --icono-ruta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9-9-4 20-7Z'/%3E%3Cpath d='M22 2 11 13'/%3E%3C/svg%3E");
+    --icono-personas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-16a3 3 0 0 1 0 6m2 4a4 4 0 0 1 3 4v2'/%3E%3C/svg%3E");
+    --icono-enlace: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5H5v14h14v-8M13 11l8-8m-6 0h6v6'/%3E%3C/svg%3E");
+}
+
+#catalog-dialog dt,
+#catalog-dialog a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+#catalog-dialog dt::before,
+#catalog-dialog a[href*="google.com/maps"]::before,
+#catalog-dialog a:not([href*="google.com/maps"])::after {
+    content: "";
+    flex: 0 0 1rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: var(--icono-ficha) center / contain no-repeat;
+}
+
+#catalog-dialog dt {
+    --icono-ficha: var(--icono-ubicacion);
+}
+
+#catalog-dialog dl > :nth-child(2) > dt,
+#catalog-dialog dl > dt:nth-of-type(2),
+#catalog-dialog a[href*="google.com/maps"] {
+    --icono-ficha: var(--icono-ruta);
+}
+
+#catalog-dialog dl > :nth-child(3) > dt,
+#catalog-dialog dl > dt:nth-of-type(3) {
+    --icono-ficha: var(--icono-personas);
+}
+
+#catalog-dialog a:not([href*="google.com/maps"]) {
+    --icono-ficha: var(--icono-enlace);
+}
+
+/* Panel de filtros del catalogo */
+.catalog-toolbar,
+main div:has(> .catalog-filters):has(#buscar-lugar) {
+    position: sticky;
+    top: var(--catalog-menu-bottom, 0px);
+    z-index: 5;
+    gap: 0.75rem;
+    padding: 0.8rem;
+    background: rgb(252 248 244 / 96%);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0.6rem 1.8rem rgb(54 36 70 / 8%);
+    scroll-margin-top: var(--catalog-menu-bottom, 0px);
+}
+
+.catalog-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.catalog-filters button::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 1rem;
+    background: currentColor;
+    mask: var(--icono-filtro) center / contain no-repeat;
+}
+
+.catalog-filters [data-filtro="todos"] {
+    --icono-filtro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'/%3E%3C/svg%3E");
+}
+
+.catalog-filters [data-filtro="alojamientos"] {
+    --icono-filtro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18V6m18 12v-7a2 2 0 0 0-2-2H10v5M3 14h18M6 9h1'/%3E%3C/svg%3E");
+}
+
+.catalog-filters [data-filtro="restaurantes"] {
+    --icono-filtro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 3v5a3 3 0 0 0 6 0V3M7 3v18M19 3c-3 2-4 5-4 9h4m0-9v18'/%3E%3C/svg%3E");
+}
+
+.catalog-filters [data-filtro="balnearios"] {
+    --icono-filtro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 6c3-4 5 4 8 0s5 4 8 0c1-1 2-1 4 0M2 12c3-4 5 4 8 0s5 4 8 0c1-1 2-1 4 0M2 18c3-4 5 4 8 0s5 4 8 0c1-1 2-1 4 0'/%3E%3C/svg%3E");
+}
+
+.catalog-filters [data-filtro="excursiones"] {
+    --icono-filtro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m16 8-2 6-6 2 2-6z'/%3E%3C/svg%3E");
+}
+
+.catalog-filters .catalog-filter-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    padding-inline: 0.2rem;
+    border-radius: 999px;
+    background: #eee6f6;
+    color: var(--plum, #563978);
+    font-size: 0.75rem;
+}
+
+.catalog-filters [aria-pressed="true"] .catalog-filter-count {
+    background: rgb(255 255 255 / 22%);
+    color: #fff;
+}
+
+#buscar-lugar {
+    padding-left: 2.4rem;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d4b69' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E") 0.85rem center / 1.1rem no-repeat;
+}
+
+@media (max-width: 759px) {
+    .catalog-filters {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow-x: auto;
+        padding: 0.15rem;
+    }
+
+    .catalog-filters button {
+        flex-shrink: 0;
+    }
+}
+
+#catalog-tools {
+    position: sticky;
+    align-items: center;
+}
+
+#catalog-tools label[for="buscar-lugar"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#catalog-tools :has(> #buscar-lugar):not(#catalog-tools) {
+    width: auto;
+    margin: 0;
+}
+
+#catalog-tools #buscar-lugar {
+    width: 100%;
+    min-height: 3.25rem;
+    font-size: 1rem;
+}
+
+@media (min-width: 1100px) {
+    #catalog-tools {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+
+    #catalog-tools .catalog-filters {
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        min-width: 0;
+        overflow-x: auto;
+        padding: 0.2rem;
+    }
+
+    #catalog-tools .catalog-filters button {
+        flex-shrink: 0;
+        padding-inline: 0.75rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+    }
+
+    #catalog-tools > :has(#buscar-lugar):not(.catalog-filters),
+    #catalog-tools > #buscar-lugar {
+        flex: 0 0 14.5rem;
+        width: 14.5rem;
+        margin-left: auto;
+    }
+}
+
+.catalog-resultados {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.25rem 0 1rem;
+}
+
+.catalog-resultados #catalog-count {
+    margin: 0;
+    color: var(--ink-soft, #615568);
+}
+
+.catalog-resultados select {
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--line, #e6dce8);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink, #2b2234);
+    font: inherit;
+}
+
+.catalog-resultados select {
+    appearance: none;
+    min-width: 10.25rem;
+    padding-right: 2.25rem;
+    cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232b2234' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") right 0.85rem center / 0.85rem no-repeat;
+}
+
+.catalog-resultados select:focus-visible {
+    outline: 2px solid var(--plum, #563978);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .catalog-resultados select {
+        appearance: auto;
+        background-image: none;
+    }
+}
+/* Diseño de las tarjetas del catálogo */
+.catalog-grid .catalog-card:has(.catalog-cuerpo) {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 1.65rem;
+    background: #fff;
+}
+
+.catalog-grid .catalog-imagen {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.catalog-grid .catalog-imagen .catalog-photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.catalog-grid .catalog-imagen::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgb(24 17 31 / 78%));
+    pointer-events: none;
+}
+
+.catalog-grid .catalog-imagen .catalog-location {
+    position: absolute;
+    z-index: 1;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.catalog-grid .catalog-location::before,
+.catalog-grid .catalog-ideal::before,
+.catalog-grid .catalog-mapa::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    mask: var(--icono-tarjeta) center / contain no-repeat;
+}
+
+.catalog-grid .catalog-location {
+    --icono-tarjeta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+}
+
+.catalog-grid .catalog-etiqueta,
+.catalog-grid .catalog-favorito {
+    position: absolute;
+    z-index: 1;
+    top: 0.85rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.catalog-grid .catalog-etiqueta {
+    left: 0.85rem;
+    background: #fff;
+    color: var(--plum, #563978);
+}
+
+.catalog-card[data-categoria="alojamientos"] .catalog-etiqueta { color: #8a4b23; }
+.catalog-card[data-categoria="restaurantes"] .catalog-etiqueta { color: #9a3655; }
+.catalog-card[data-categoria="balnearios"] .catalog-etiqueta { color: #21676e; }
+.catalog-card[data-categoria="excursiones"] .catalog-etiqueta { color: #316344; }
+
+.catalog-grid .catalog-favorito {
+    right: 0.85rem;
+    background: #f6cb6e;
+    color: #342429;
+}
+
+.catalog-grid .catalog-cuerpo {
+    display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 0.6rem;
+    min-width: 0;
     padding: 1.3rem;
-    border: 1px solid var(--line);
-    border-radius: 1.25rem;
-    background: var(--white);
 }
 
-.catalog-card h2 {
+.catalog-grid .catalog-cuerpo h2 {
+    margin: 0 0 0.5rem;
+    font: 700 1.5rem / 1.15 Georgia, serif;
+}
+
+.catalog-grid .catalog-cuerpo .catalog-ideal {
+    --icono-tarjeta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-16a3 3 0 0 1 0 6m2 4a4 4 0 0 1 3 4v2'/%3E%3C/svg%3E");
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+    color: var(--plum, #563978);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.catalog-grid .catalog-cuerpo .catalog-description {
+    margin: 0 0 0.7rem;
+    color: var(--ink-soft, #615568);
+    line-height: 1.6;
+}
+
+.catalog-grid .catalog-cuerpo .catalog-direccion {
+    margin: auto 0 0;
+    padding-bottom: 0.65rem;
+    color: #6b6471;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.catalog-grid .catalog-cuerpo .catalog-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
     margin: 0;
-    font: 600 1.5rem/1.2 "Fraunces", Georgia, serif;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--line, #e6dce8);
 }
 
-.catalog-card p {
+.catalog-grid .catalog-acciones .catalog-ver-ficha:not([hidden]) {
     margin: 0;
-    color: var(--ink-soft);
-    line-height: 1.55;
 }
 
-.catalog-card a {
-    margin-top: auto;
-    padding-top: 0.35rem;
-    color: var(--plum);
-    text-underline-offset: 0.2em;
+.catalog-grid .catalog-acciones .catalog-mapa {
+    --icono-tarjeta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9-9-4 20-7Z'/%3E%3C/svg%3E");
+    display: inline-grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
+    place-items: center;
+    margin-left: auto;
+    border: 1px solid var(--line, #e6dce8);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--plum, #563978);
+    font-size: 1.15rem;
 }
 
-@media (min-width: 600px) {
-    .catalog-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.catalog-grid .catalog-mapa:hover {
+    background: #f1e9f8;
+}
+
+.catalog-grid .catalog-mapa:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+    .catalog-recomendados #el-quemaito:not([hidden]):has(.catalog-cuerpo) {
+        display: grid;
+        grid-column: span 2;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .catalog-recomendados #el-quemaito .catalog-imagen {
+        min-height: 24rem;
+        aspect-ratio: auto;
+    }
+
+    .catalog-recomendados #el-quemaito .catalog-cuerpo {
+        justify-content: center;
+        padding: 1.8rem;
+    }
+
+    .catalog-recomendados #el-quemaito .catalog-cuerpo h2 {
+        font-size: 2.1rem;
+    }
+
+    .catalog-recomendados #el-quemaito .catalog-direccion {
+        margin-top: 0;
     }
 }
 
-@media (min-width: 900px) {
-    .catalog-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+/* Diseño del resumen de lugares */
+.catalog-resumen {
+    margin: clamp(2.5rem, 6vw, 6rem) 0 2rem;
+    overflow-x: auto;
+    border: 1px solid var(--line, #e6dce8);
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--ink, #2b2234);
+}
+
+.catalog-resumen:focus-visible {
+    outline: 2px solid var(--plum, #563978);
+    outline-offset: 3px;
+}
+
+.catalog-resumen #tabla-lugares {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+}
+
+.catalog-resumen #tabla-lugares caption {
+    padding: 1rem 1.25rem 0.6rem;
+    background: #fff;
+    text-align: left;
+}
+
+.catalog-resumen #tabla-lugares caption strong {
+    display: block;
+    font: 700 1.25rem / 1.2 Georgia, serif;
+}
+
+.catalog-resumen #tabla-lugares caption small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--ink-soft, #615568);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.catalog-resumen #tabla-lugares thead {
+    background: #eee6f6;
+    color: #473457;
+}
+
+.catalog-resumen #tabla-lugares th,
+.catalog-resumen #tabla-lugares td {
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.catalog-resumen #tabla-lugares thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.catalog-resumen #tabla-lugares tbody tr {
+    border-top: 1px solid var(--line, #e6dce8);
+}
+
+.catalog-resumen #tabla-lugares tbody th {
+    font-weight: 700;
+}
+
+.catalog-resumen[hidden],
+.catalog-resumen #tabla-lugares tr[hidden] {
+    display: none;
 }
