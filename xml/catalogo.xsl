@@ -1,18 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0"
-                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-    <xsl:output method="html" encoding="UTF-8" indent="yes"
-                doctype-system="about:legacy-compat"/>
+    <xsl:output method="html" encoding="UTF-8" indent="yes" doctype-system="about:legacy-compat" />
 
     <xsl:template match="/catalogo">
         <html lang="es">
             <head>
-                <meta charset="UTF-8"/>
-                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <meta charset="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
                 <title>Catálogo · Estadías del Sur</title>
-                <link rel="stylesheet" href="styles.css"/>
-                <link rel="stylesheet" href="catalogo.css"/>
+                <link rel="stylesheet" href="styles.css" />
+                <link rel="stylesheet" href="catalogo.css" />
                 <script src="catalogo.js" defer="defer"></script>
             <link rel="stylesheet" href="cierre.css" />
 </head>
@@ -21,7 +19,7 @@
                     <div class="wrap nav-bar">
                         <a class="brand" href="index.html">
                             <span class="brand-photo">
-                                <img src="img/logo-mirador.jpg" alt="" width="48" height="48"/>
+                                <img src="img/logo-mirador.jpg" alt="" width="48" height="48" />
                             </span>
                             <span class="brand-text">
                                 Estadías <em>del Sur</em>
@@ -57,46 +55,49 @@
                             <div class="catalog-filters" role="group" aria-label="Filtrar por categoría">
                                 <button type="button" data-filtro="todos" aria-pressed="true">
                                     <xsl:text>Todos </xsl:text>
-                                    <span><xsl:value-of select="count(lugar)"/></span>
+                                    <span><xsl:value-of select="count(lugar)" /></span>
                                 </button>
                                 <button type="button" data-filtro="alojamientos" aria-pressed="false">
                                     <xsl:text>Alojamientos </xsl:text>
-                                    <span><xsl:value-of select="count(lugar[@categoria='alojamientos'])"/></span>
+                                    <span><xsl:value-of select="count(lugar[@categoria='alojamientos'])" /></span>
                                 </button>
                                 <button type="button" data-filtro="restaurantes" aria-pressed="false">
                                     <xsl:text>Restaurantes </xsl:text>
-                                    <span><xsl:value-of select="count(lugar[@categoria='restaurantes'])"/></span>
+                                    <span><xsl:value-of select="count(lugar[@categoria='restaurantes'])" /></span>
                                 </button>
                                 <button type="button" data-filtro="balnearios" aria-pressed="false">
                                     <xsl:text>Balnearios </xsl:text>
-                                    <span><xsl:value-of select="count(lugar[@categoria='balnearios'])"/></span>
+                                    <span><xsl:value-of select="count(lugar[@categoria='balnearios'])" /></span>
                                 </button>
                                 <button type="button" data-filtro="excursiones" aria-pressed="false">
                                     <xsl:text>Excursiones </xsl:text>
-                                    <span><xsl:value-of select="count(lugar[@categoria='excursiones'])"/></span>
+                                    <span><xsl:value-of select="count(lugar[@categoria='excursiones'])" /></span>
                                 </button>
                             </div>
 
                             <div class="catalog-search">
                                 <label for="buscar-lugar">Buscar un lugar</label>
-                                <input id="buscar-lugar" type="search" placeholder="Ej. San Rafael"/>
+                                <input id="buscar-lugar" type="search" placeholder="Ej. San Rafael" />
                             </div>
                         </div>
 
                         <p id="catalog-count" role="status">
-                            <xsl:value-of select="count(lugar)"/>
+                            <xsl:value-of select="count(lugar)" />
                             <xsl:text> lugares para descubrir</xsl:text>
                         </p>
                         <p id="catalog-empty" hidden="hidden">
                             No hay lugares que coincidan con esta búsqueda.
                         </p>
-<div class="catalog-resumen" role="region"
-     aria-labelledby="catalog-resumen-titulo" tabindex="0">
+
+
+                        <div class="catalog-grid">
+                            <xsl:apply-templates select="lugar" />
+                        </div><div class="catalog-resumen" role="region" aria-labelledby="catalog-resumen-titulo" tabindex="0">
     <table id="tabla-lugares">
         <caption>
             <strong id="catalog-resumen-titulo">Resumen de lugares de la guía</strong>
             <small>
-                <xsl:value-of select="count(/catalogo/lugar)"/>
+                <xsl:value-of select="count(/catalogo/lugar)" />
                 <xsl:text> lugares, ordenados por categoría</xsl:text>
             </small>
         </caption>
@@ -111,38 +112,34 @@
         </thead>
         <tbody>
             <xsl:for-each select="/catalogo/lugar">
-                <xsl:sort select="@categoria"/>
-                <xsl:sort select="nombre" lang="es"/>
+                <xsl:sort select="@categoria" />
+                <xsl:sort select="nombre" lang="es" />
                 <tr data-lugar="{@id}">
-                    <th scope="row"><xsl:value-of select="nombre"/></th>
+                    <th scope="row"><xsl:value-of select="nombre" /></th>
                     <td>
                         <xsl:choose>
                             <xsl:when test="@categoria = 'alojamientos'">Alojamiento</xsl:when>
                             <xsl:when test="@categoria = 'balnearios'">Río y balneario</xsl:when>
                             <xsl:when test="@categoria = 'excursiones'">Excursión</xsl:when>
                             <xsl:when test="@categoria = 'restaurantes'">Restaurante</xsl:when>
-                            <xsl:otherwise><xsl:value-of select="@categoria"/></xsl:otherwise>
+                            <xsl:otherwise><xsl:value-of select="@categoria" /></xsl:otherwise>
                         </xsl:choose>
                     </td>
-                    <td><xsl:value-of select="ubicacion"/></td>
+                    <td><xsl:value-of select="ubicacion" /></td>
                     <td>
                         <xsl:choose>
                             <xsl:when test="normalize-space(direccion)">
-                                <xsl:value-of select="direccion"/>
+                                <xsl:value-of select="direccion" />
                             </xsl:when>
                             <xsl:otherwise>Dirección por confirmar con el local</xsl:otherwise>
                         </xsl:choose>
                     </td>
-                    <td><xsl:value-of select="ideal"/></td>
+                    <td><xsl:value-of select="ideal" /></td>
                 </tr>
             </xsl:for-each>
         </tbody>
     </table>
 </div>
-
-                        <div class="catalog-grid">
-                            <xsl:apply-templates select="lugar"/>
-                        </div>
                     </div>
 
                     <dialog id="catalog-dialog" class="ficha-modal" aria-labelledby="ficha-titulo">
@@ -152,7 +149,7 @@
                             </form>
 
                             <div class="ficha-media">
-                                <img id="ficha-foto" class="ficha-foto" alt=""/>
+                                <img id="ficha-foto" class="ficha-foto" alt="" />
                             </div>
 
                             <div class="ficha-texto">
@@ -233,27 +230,22 @@
     </xsl:template>
 
     <xsl:template match="lugar">
-        <article class="catalog-card" id="{@id}"
-                 data-categoria="{@categoria}"
-                 data-direccion="{direccion}"
-                 data-ideal="{ideal}">
+        <article class="catalog-card" id="{@id}" data-categoria="{@categoria}" data-direccion="{direccion}" data-ideal="{ideal}">
             <xsl:if test="foto/@archivo">
-                <img class="catalog-photo" src="img/{foto/@archivo}"
-                     alt="{foto/@alt}" loading="lazy"/>
+                <img class="catalog-photo" src="img/{foto/@archivo}" alt="{foto/@alt}" loading="lazy" />
             </xsl:if>
 
-            <h2><xsl:value-of select="nombre"/></h2>
-            <p class="catalog-location"><xsl:value-of select="ubicacion"/></p>
-            <p class="catalog-description"><xsl:value-of select="descripcion"/></p>
+            <h2><xsl:value-of select="nombre" /></h2>
+            <p class="catalog-location"><xsl:value-of select="ubicacion" /></p>
+            <p class="catalog-description"><xsl:value-of select="descripcion" /></p>
 
-            <button class="catalog-ver-ficha" type="button" hidden="hidden"
-                    aria-haspopup="dialog" aria-label="Ver ficha de {nombre}">
+            <button class="catalog-ver-ficha" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Ver ficha de {nombre}">
                 Ver ficha <span aria-hidden="true">→</span>
             </button>
 
             <a class="catalog-source" href="{normalize-space(fuente)}">
                 <xsl:text>Consultar fuente: </xsl:text>
-                <xsl:value-of select="fuente/@nombre"/>
+                <xsl:value-of select="fuente/@nombre" />
             </a>
         </article>
     </xsl:template>
