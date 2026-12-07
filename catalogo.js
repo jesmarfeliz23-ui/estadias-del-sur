@@ -131,6 +131,11 @@ function iniciarCatalogo() {
                 palabras.every((palabra) => lugar.textoBusqueda.includes(palabra));
 
             lugar.tarjeta.hidden = !(coincideCategoria && coincideBusqueda);
+            // Filtrar las filas del resumen junto con las tarjetas.
+            const filaDeLugar = document.querySelector(
+                `#tabla-lugares tbody tr[data-lugar="${CSS.escape(lugar.tarjeta.id)}"]`
+            );
+            if (filaDeLugar) filaDeLugar.hidden = lugar.tarjeta.hidden;
             if (!lugar.tarjeta.hidden) visibles++;
         }
 
@@ -290,49 +295,4 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", iniciarCatalogo, { once: true });
 } else {
     iniciarCatalogo();
-}
-
-// Resumen de lugares del catálogo
-function conectarResumenCatalogo() {
-    const resumen = document.querySelector(".catalog-resumen");
-    const cuadricula = document.querySelector(".catalog-grid");
-
-    if (!resumen || !cuadricula) return;
-
-    cuadricula.after(resumen);
-
-    const tarjetasPorId = new Map(
-        [...cuadricula.querySelectorAll(".catalog-card[id]")]
-            .map((tarjeta) => [tarjeta.id, tarjeta])
-    );
-
-    const filas = [...resumen.querySelectorAll("tbody tr[data-lugar]")];
-
-    function actualizarResumen() {
-        let visibles = 0;
-
-        for (const fila of filas) {
-            const tarjeta = tarjetasPorId.get(fila.dataset.lugar);
-            fila.hidden = tarjeta?.hidden ?? false;
-
-            if (!fila.hidden) visibles++;
-        }
-
-        resumen.hidden = visibles === 0;
-    }
-
-    const observador = new MutationObserver(actualizarResumen);
-    observador.observe(cuadricula, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["hidden"]
-    });
-
-    actualizarResumen();
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", conectarResumenCatalogo, { once: true });
-} else {
-    conectarResumenCatalogo();
 }
