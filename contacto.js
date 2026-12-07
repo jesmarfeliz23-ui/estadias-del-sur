@@ -80,7 +80,7 @@ formulario.addEventListener("submit", (evento) => {
     const nombre = document.getElementById("nombre-contacto").value.trim();
     formulario.reset();
     actualizarContador();
-    estado.textContent = `¡Gracias, ${nombre}! Los datos son válidos. Este formulario es una demostración.`;
+    estado.textContent = `¡Gracias, ${nombre}! Tus datos se validaron correctamente.`;
 });
 
 formulario.addEventListener("reset", () => {

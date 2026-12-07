@@ -304,3 +304,9 @@
     overflow: hidden;
     clip-path: inset(50%);
 }
+
+/* Ancho de la confirmación según el prototipo */
+#estado-contacto:not(:empty) {
+    width: 100%;
+    max-width: 17.5rem;
+}
